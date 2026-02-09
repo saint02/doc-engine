@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8. Appendices</title>
+</head>
+<body>
+<style>
+/* Base typography - system-ui for clean, distinctive look */
+.document-page {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Heading hierarchy - 8px spacing scale */
+.document-page h1 {
+    font-size: 22pt;
+    color: #1a365d;
+    margin: 32px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1a365d;
+    page-break-after: avoid;
+}
+
+.document-page h2 {
+    font-size: 16pt;
+    color: #1a365d;
+    margin: 24px 0 16px 0;
+    page-break-after: avoid;
+}
+
+.document-page h3 {
+    font-size: 13pt;
+    color: #444;
+    margin: 24px 0 16px 0;
+    page-break-after: avoid;
+}
+
+.document-page h4 {
+    font-size: 12pt;
+    color: #555;
+    margin: 16px 0 8px 0;
+    page-break-after: avoid;
+}
+
+.document-page p {
+    margin: 0 0 16px 0;
+    line-height: 1.55;
+    max-width: 65ch;
+}
+
+/* Block spacing - consistent scale */
+.document-page > * + * {
+    margin-top: 8px;
+}
+
+/* Avoid page breaks mid-block (PDF printing) */
+.document-table, .document-figure, .callout, .code-block, .table-wrapper {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* Cover Page */
+.document-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cover-content {
+    max-width: 600px;
+}
+
+.cover-title {
+    font-size: 36pt;
+    color: #1a365d;
+    margin: 24px 0;
+}
+
+.cover-subtitle {
+    font-size: 18pt;
+    color: #2b6cb0;
+    margin: 16px 0;
+}
+
+.cover-meta {
+    margin-top: 48px;
+    font-size: 14pt;
+}
+
+/* Tables - responsive: auto layout, horizontal scroll for wide tables */
+.table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+.document-table {
+    width: 100%;
+    min-width: 300px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.document-table th,
+.document-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+.document-table thead th {
+    background: #1a365d;
+    color: white;
+    font-weight: 600;
+}
+
+.table-striped tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.table-title {
+    color: #1a365d;
+    margin: 24px 0 8px 0;
+}
+
+/* Figures */
+.document-figure {
+    margin: 24px 0;
+}
+
+.document-figure figcaption {
+    margin-top: 8px;
+    font-style: italic;
+    color: #666;
+    text-align: center;
+}
+
+/* Callouts - clear styling with spacing */
+.callout {
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 4px solid;
+    border-radius: 4px;
+    line-height: 1.5;
+}
+
+.callout-info {
+    background: #e3f2fd;
+    border-color: #2196f3;
+}
+
+.callout-success {
+    background: #e8f5e9;
+    border-color: #4caf50;
+}
+
+.callout-warning {
+    background: #fff3e0;
+    border-color: #ff9800;
+}
+
+.callout-danger {
+    background: #ffebee;
+    border-color: #f44336;
+}
+
+.callout-note {
+    background: #f5f5f5;
+    border-color: #9e9e9e;
+}
+
+/* Code Blocks */
+.code-block {
+    margin: 16px 0;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.code-title {
+    padding: 8px 12px;
+    background: #e0e0e0;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 12px;
+}
+
+.code-block code {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+}
+
+/* Quotes */
+blockquote {
+    margin: 24px 0;
+    padding: 16px 24px;
+    border-left: 4px solid #2b6cb0;
+    background: #f9f9f9;
+    font-style: italic;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #666;
+    font-style: normal;
+}
+
+/* TOC - nested indentation by level */
+.toc-list {
+    list-style: none;
+    padding: 0;
+}
+
+.toc-list > li {
+    margin: 8px 0;
+}
+
+.toc-sublist {
+    list-style: none;
+    padding-left: 24px;
+    margin: 4px 0;
+}
+
+.toc-sublist li {
+    margin: 6px 0;
+}
+
+.toc-level-1 {
+    font-weight: 600;
+}
+
+.toc-level-2 {
+    font-weight: 500;
+    padding-left: 0;
+}
+
+.toc-level-3, .toc-level-4 {
+    font-weight: 400;
+    padding-left: 0;
+}
+
+.toc-list a {
+    color: #1a365d;
+    text-decoration: none;
+}
+
+.toc-list a:hover {
+    text-decoration: underline;
+}
+
+.toc-appendices {
+    margin-top: 24px;
+    font-weight: 600;
+}
+
+.toc-appendix {
+    margin-left: 24px;
+}
+
+/* Status Badges */
+.status-approved {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+.status-pending {
+    color: #ff9800;
+    font-weight: 600;
+}
+
+.status-rejected {
+    color: #f44336;
+    font-weight: 600;
+}
+
+/* Page breaks */
+.page-break-normal {
+    page-break-before: always;
+}
+
+/* Print media - better PDF output */
+@media print {
+    .document-page {
+        margin: 0;
+        padding: 12mm 15mm;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .document-cover {
+        padding: 20mm;
+    }
+
+    .document-table, .document-figure, .callout, .code-block, .table-wrapper {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .document-page h1, .document-page h2, .document-page h3, .document-page h4 {
+        page-break-after: avoid;
+    }
+
+    .toc-list a {
+        color: #1a365d;
+    }
+
+    .table-wrapper {
+        overflow-x: visible;
+    }
+}
+</style>
+<div class="document-page document-cover" data-page="Cover">
+    <div class="cover-content">
+        
+        <h1 class="cover-title">8. Appendices</h1>
+        <p class="cover-subtitle">Example System v1.0</p>
+        <div class="cover-meta">
+            <p><strong>Author:</strong> Demo Author</p>
+            <p><strong>Example Corp</strong></p>
+            <p><strong>Date:</strong> February 08, 2026</p>
+        </div>
+    </div>
+</div>
+<div class="document-page" data-page="Table of Contents">
+<h1>Table of Contents</h1>
+<ul class="toc-list">
+<li class="toc-level-1"><a href="#1--executive-summary">1 1. Executive Summary</a></li>
+<li class="toc-level-1"><a href="#2--introduction">2 2. Introduction</a></li>
+<ul class="toc-sublist">
+<li class="toc-level-2"><a href="#2-1-background">2.1 Background</a></li>
+<li class="toc-level-2"><a href="#2-2-scope">2.2 Scope</a></li>
+</ul>
+<li class="toc-level-1"><a href="#3--goals-and-objectives">3 3. Goals and Objectives</a></li>
+<li class="toc-level-1"><a href="#4--requirements">4 4. Requirements</a></li>
+<ul class="toc-sublist">
+<li class="toc-level-2"><a href="#4-1-functional-requirements">4.1 Functional Requirements</a></li>
+<li class="toc-level-2"><a href="#4-2-non-functional-requirements">4.2 Non-Functional Requirements</a></li>
+</ul>
+<li class="toc-level-1"><a href="#5--architecture-overview">5 5. Architecture Overview</a></li>
+<li class="toc-level-1"><a href="#6--timeline-and-milestones">6 6. Timeline and Milestones</a></li>
+<li class="toc-level-1"><a href="#7--risks-and-mitigations">7 7. Risks and Mitigations</a></li>
+<li class="toc-level-1"><a href="#8--appendices">8 8. Appendices</a></li>
+</ul>
+</div>
+<div class="document-page" data-page="1">
+<h1 id="1--executive-summary">1 1. Executive Summary</h1>
+<p>This Product Requirements Document outlines the vision for the Example System, a platform designed to streamline document generation and collaboration. The scope covers core features including AI-powered content generation, template management, and export to multiple formats. Key outcomes include reduced time-to-document and improved consistency across deliverables.</p>
+</div><div class="document-page page-break-normal">
+</div><div class="document-page">
+<h1 id="2--introduction">2 2. Introduction</h1>
+<h2 id="2-1-background">2.1 Background</h2>
+<p>The business has identified a need for faster, higher-quality document production across multiple teams. Current manual processes lead to inconsistency and delay. This PRD addresses those pain points through structured templates and AI assistance.</p>
+<h2 id="2-2-scope">2.2 Scope</h2>
+<p>In scope: Document DSL, AI generation pipeline, HTML/PDF export, cover page and TOC. Out of scope: Real-time collaboration, version control, and mobile native apps for v1.</p>
+<div class="callout callout-info"><strong>ℹ️ Decision</strong><br>The product owner approved this scope in Q1 2026.</div>
+</div><div class="document-page page-break-normal">
+</div><div class="document-page">
+<h1 id="3--goals-and-objectives">3 3. Goals and Objectives</h1>
+<p>Strategic goals: (1) Reduce average document creation time by 50%. (2) Ensure consultant-grade formatting consistency. (3) Support export to PDF and DOCX. Success criteria: User satisfaction score &amp;gt; 4.0, export success rate &amp;gt; 99%.</p>
+<div class="callout callout-danger"><strong>🚨 Risk</strong><br>Technical dependencies on legacy systems may cause delays; mitigation plan in Section 5.</div>
+</div><div class="document-page page-break-normal">
+</div><div class="document-page">
+<h1 id="4--requirements">4 4. Requirements</h1>
+<h2 id="4-1-functional-requirements">4.1 Functional Requirements</h2>
+<p>FR-1: Users shall create documents from DSL templates. FR-2: AI shall infer section inputs from user prompts. FR-3: Documents shall render to HTML with cover, TOC, and proper styling. FR-4: Export to PDF and DOCX shall preserve layout and formatting.</p>
+<h2 id="4-2-non-functional-requirements">4.2 Non-Functional Requirements</h2>
+<p>Performance: Page load &amp;lt; 2s. Security: All content escaped to prevent XSS. Accessibility: WCAG 2.1 AA. Compliance: GDPR-compliant data handling.</p>
+<div class="table-wrapper">
+<table class="document-table table-striped table-header-primary" id="table-requirements_matrix">
+<thead><tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+<th>Status</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>DSL template support</td>
+<td>High</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>AI inference pipeline</td>
+<td>High</td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>PDF export</td>
+<td>Medium</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-note"><strong>📝 Note</strong><br>Accessibility must meet WCAG 2.1 AA. See Appendix A for checklist.</div>
+</div><div class="document-page page-break-normal">
+</div><div class="document-page">
+<h1 id="5--architecture-overview">5 5. Architecture Overview</h1>
+<p>High-level: Frontend (React) -&amp;gt; API (Node/Express) -&amp;gt; Doc Engine (Python). Key components: DSL compiler, placeholder filler, HTML renderer. Integration points: Gemini API for AI, WeasyPrint for PDF.</p>
+<ul>
+<li>Python 3.13 with FastAPI for doc_engine
+</li>
+<li>React + TypeScript for frontend
+</li>
+<li>Node.js backend for auth and orchestration
+</li>
+<li>PostgreSQL for document metadata
+</li>
+<li>WeasyPrint for PDF export
+</li>
+</ul>
+</div><div class="document-page page-break-normal">
+</div><div class="document-page">
+<h1 id="6--timeline-and-milestones">6 6. Timeline and Milestones</h1>
+<div class="table-wrapper">
+<table class="document-table table-striped table-header-primary" id="table-timeline">
+<thead><tr>
+<th>Phase</th>
+<th>Deliverable</th>
+<th>Target Date</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Phase 1</td>
+<td>Core DSL + HTML</td>
+<td>Q1 2026</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td>AI integration</td>
+<td>Q2 2026</td>
+</tr>
+<tr>
+<td>Phase 3</td>
+<td>PDF/DOCX export</td>
+<td>Q3 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-warning"><strong>⚠️ Assumption</strong><br>Resource availability as per current capacity plan.</div>
+</div><div class="document-page page-break-normal">
+</div><div class="document-page">
+<h1 id="7--risks-and-mitigations">7 7. Risks and Mitigations</h1>
+<p>R1: Legacy system integration delays. Mitigation: Phased rollout with fallbacks. R2: AI output quality variance. Mitigation: Template-first approach, human review.</p>
+</div><div class="document-page page-break-normal">
+</div><div class="document-page">
+<h1 id="8--appendices">8 8. Appendices</h1>
+<p>Appendix A: WCAG 2.1 AA checklist. Appendix B: Glossary of terms.</p>
+</div>
+</body>
+</html>
